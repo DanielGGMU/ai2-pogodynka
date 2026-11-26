@@ -53,15 +53,23 @@ class Measurement
         return $this;
     }
 
-    public function getCelsius(): ?string
+    public function getCelsius(): ?float
     {
         return $this->celsius;
     }
 
-    public function setCelsius(string $celsius): static
+    public function setCelsius(float $celsius): static
     {
         $this->celsius = $celsius;
 
         return $this;
+    }
+    public function getFahrenheit(): ?float
+    {
+        if ($this->celsius === null) {
+            return null;
+        }
+
+        return round(($this->celsius * 9 / 5) + 32, 2);
     }
 }
